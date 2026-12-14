@@ -1,0 +1,129 @@
+ggml_metal_device_init: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.324 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 2.932 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 5.112 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 1.635 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 1.621 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 2.932 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 1.634 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 1.512 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.079 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 7.090 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 4.162 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 6.600 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 4.352 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 4.052 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 5.141 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 4.062 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 3.362 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 4.929 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 4.427 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 3.400 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 3.406 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 4.348 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 3.496 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 2.929 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 2.924 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 2.923 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 2.917 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 2.917 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 2.917 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 2.917 sec
+ggml_metal_library_compile_all: loaded 36 libraries from embedded data in 7.094 sec (max single = 7.090 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M1)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple7  (1007)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 12713.12 MB
+ggml_metal_init: allocating
+ggml_metal_init: found device: Apple M1
+ggml_metal_init: picking default device: Apple M1
+ggml_metal_init: use fusion         = true
+ggml_metal_init: use concurrency    = true
+ggml_metal_init: use graph optimize = true
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=2_nwg=32_gqa=0'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=2_nwg=32_gqa=0      0x101714cf0 | th_max =  832 | th_width =   32
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_reduce', name = 'kernel_flash_attn_ext_vec_reduce_dv=64_nwg=32'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_reduce_dv=64_nwg=32      0x1017175f0 | th_max = 1024 | th_width =   32
+Testing 3 devices
+
+Backend 1/3: MTL0
+  Device description: Apple M1
+  Device memory: 12124 MB (12123 MB free)
+
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=16,nr23=[1,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                   5961 runs -   278.94 us/run -  16.78 MFLOP/run - [1;34m 60.15 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=4_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=4_nwg=32_gqa=1      0x101716470 | th_max =  832 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=4,nr23=[4,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                   17883 runs -    58.03 us/run -  16.78 MFLOP/run - [1;34m289.09 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=8_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=8_nwg=32_gqa=1      0x1016dc000 | th_max =  832 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=1,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                  17883 runs -    57.33 us/run -  16.78 MFLOP/run - [1;34m292.66 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_f16_dk576_dv512', name = 'kernel_flash_attn_ext_vec_f16_dk576_dv512_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=576_ns20=576_nsg=8_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_f16_dk576_dv512_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=576_ns20=576_nsg=8_nwg=32_gqa=1      0x101716770 | th_max =  384 | th_width =   32
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_reduce', name = 'kernel_flash_attn_ext_vec_reduce_dv=512_nwg=32'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_reduce_dv=512_nwg=32      0x101711a70 | th_max = 1024 | th_width =   32
+  FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=1,n_kv_max=0):                 2106 runs -   578.45 us/run - 142.61 MFLOP/run - [1;34m246.53 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=4_nwg=32_gqa=0'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_f16_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=64_ns20=64_nsg=4_nwg=32_gqa=0      0x7ed2f4000 | th_max =  832 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=16,nr23=[1,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                   746 runs -  2133.08 us/run - 134.22 MFLOP/run - [1;34m 62.92 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=4,nr23=[4,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                   2238 runs -   533.56 us/run - 134.22 MFLOP/run - [1;34m251.55 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=1,nr23=[16,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                  2984 runs -   346.43 us/run - 134.22 MFLOP/run - [1;34m387.43 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[16,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=f16,type_V=f16,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=1,n_kv_max=0):                 264 runs -  4571.81 us/run -   1.14 GFLOP/run - [1;34m249.54 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=2_nwg=32_gqa=0'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=2_nwg=32_gqa=0      0x7ed2f4300 | th_max =  640 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=16,nr23=[1,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                11922 runs -   164.22 us/run -  16.78 MFLOP/run - [1;34m102.17 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=1      0x7ed2f4600 | th_max =  704 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=4,nr23=[4,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                 11922 runs -    90.43 us/run -  16.78 MFLOP/run - [1;34m185.53 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=8_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=8_nwg=32_gqa=1      0x7ed2f4900 | th_max =  704 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=1,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                11922 runs -   101.76 us/run -  16.78 MFLOP/run - [1;34m164.87 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q8_0_dk576_dv512_q1_ne4', name = 'kernel_flash_attn_ext_vec_q8_0_dk576_dv512_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=18_ns20=18_nsg=8_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q8_0_dk576_dv512_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=18_ns20=18_nsg=8_nwg=32_gqa=1      0x7ed2f4c00 | th_max =  384 | th_width =   32
+  FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=1,n_kv_max=0):                702 runs -  1775.62 us/run - 142.61 MFLOP/run - [1;34m 80.31 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=0'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q8_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=0      0x7ed2f4f00 | th_max =  704 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=16,nr23=[1,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                1492 runs -  1160.09 us/run - 134.22 MFLOP/run - [1;34m115.70 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=4,nr23=[4,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                 2238 runs -   646.99 us/run - 134.22 MFLOP/run - [1;34m207.45 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=1,nr23=[16,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                2238 runs -   629.59 us/run - 134.22 MFLOP/run - [1;34m213.18 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[16,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q8_0,type_V=q8_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=1,n_kv_max=0):                88 runs - 14227.69 us/run -   1.14 GFLOP/run - [1;34m 80.19 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=2_nwg=32_gqa=0'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=2_nwg=32_gqa=0      0x7ed2f5200 | th_max =  640 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=16,nr23=[1,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                11922 runs -   123.94 us/run -  16.78 MFLOP/run - [1;34m135.37 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=1      0x7ed2f5500 | th_max =  640 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=4,nr23=[4,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                 11922 runs -   103.10 us/run -  16.78 MFLOP/run - [1;34m162.73 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=8_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=8_nwg=32_gqa=1      0x7ed2f5800 | th_max =  640 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=1,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                11922 runs -   110.50 us/run -  16.78 MFLOP/run - [1;34m151.82 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q4_0_dk576_dv512_q1_ne4', name = 'kernel_flash_attn_ext_vec_q4_0_dk576_dv512_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=18_ns20=18_nsg=8_nwg=32_gqa=1'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q4_0_dk576_dv512_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=18_ns20=18_nsg=8_nwg=32_gqa=1      0x7ed2f5b00 | th_max =  384 | th_width =   32
+  FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[16,1],kv=4096,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=1,n_kv_max=0):                702 runs -  4519.86 us/run - 142.61 MFLOP/run - [1;34m 31.55 GFLOPS[0m
+ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4', name = 'kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=0'
+ggml_metal_library_compile_pipeline: loaded kernel_flash_attn_ext_vec_q4_0_dk64_dv64_q1_ne4_mask=1_sink=0_bias=0_scap=0_kvpad=0_sparse=0_ns10=2_ns20=2_nsg=4_nwg=32_gqa=0      0x7ed2f5e00 | th_max =  640 | th_width =   32
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=16,nr23=[1,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                1492 runs -   772.26 us/run - 134.22 MFLOP/run - [1;34m173.80 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=4,nr23=[4,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                 1492 runs -   695.90 us/run - 134.22 MFLOP/run - [1;34m192.87 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=64,hsv=64,nh=1,nr23=[16,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=0,n_kv_max=0):                1492 runs -   717.15 us/run - 134.22 MFLOP/run - [1;34m187.15 GFLOPS[0m
+  FLASH_ATTN_EXT(hsk=576,hsv=512,nh=1,nr23=[16,1],kv=32768,nb=1,mask=1,sinks=0,max_bias=0.000000,logit_softcap=0.000000,prec=f32,type_K=q4_0,type_V=q4_0,permute=[0,1,2,3],kv_view=1,v_is_view_of_k=1,n_kv_max=0):                88 runs - 36019.28 us/run -   1.14 GFLOP/run - [1;34m 31.67 GFLOPS[0m
+ggml_metal_free: deallocating
+  Backend MTL0: [1;32mOK[0m
+Backend 2/3: BLAS
+  Skipping
+Backend 3/3: CPU
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
