@@ -70,13 +70,39 @@ I tested two fixes, 3 rotated rounds each ([`data/kernel-ops/`](data/kernel-ops/
 
 Packing the heads of one KV group into one threadgroup helps quantized GQA, but hurts f16, and does not fix MLA: it does not fit in the M1's 32 KB of threadgroup memory at 32K, and at 4K it spills registers. The next idea is to dequantize each K/V chunk once into threadgroup memory and share it across heads.
 
+**6. A 4B model shows the same order, and a memory wall.**
+I repeated the speed runs in the exact tensor layout of Qwen3-4B-Instruct-2507 Q4_K_M (2,491,323,904 bytes). The random-weight GQA model matches the real model within 0.2% up to 16K. At 32K the real model is 6% slower (7.70 vs 8.18 tokens/s, both reruns tight), cause not found.
+
+| decode at 32K, 4B shape | KV cache per token | tokens/s | vs GQA |
+|---|---|---|---|
+| MQA | 18 KiB | 11.1 | 1.36x |
+| GQA | 144 KiB | 8.18 | 1.00x |
+| MLA absorbed | 40.5 KiB | 3.5 | 0.43x |
+| MHA | 576 KiB | not run | |
+| MLA expanded | 720 KiB | not run | |
+
+MHA and MLA expanded need about 9 to 11 GiB of KV cache at 16K. With 2.5 GB of weights and llama.cpp's buffers, that is at the edge of the M1's ~12.7 GB Metal working set, so they were capped at 8K. Data: [`data/q4b.jsonl`](data/q4b.jsonl), [`data/q4b-rerun.jsonl`](data/q4b-rerun.jsonl).
+
+**7. Converting a model to MLA costs quality, and the lossy step is partial RoPE.**
+SmolLM-135M (GQA) vs its MHA2MLA conversion by OpenMOSS (d_kv 16), plain PyTorch fp32 on MPS, full WikiText-2 test (302,956 tokens scored, 2,048-token windows):
+
+| variant | KV bytes per token (bf16) | perplexity | top-1 agreement with original |
+|---|---|---|---|
+| original GQA | 23,040 | 17.54 | 100% |
+| MLA, fine-tuned | 4,320 | 22.50 (+28%) | 75.1% |
+| MLA, no fine-tuning | 4,320 | 85,968 | 1.6% |
+| partial RoPE only (8 of 64 dims), no compression | 23,040 | 353 | 22.2% |
+
+The cache shrinks 81%. Without fine-tuning the conversion is unusable, and the partial-RoPE step alone, with no compression, already breaks the model. This is a model converted after training, not one trained with MLA from the start. Data: [`data/mla-quality.jsonl`](data/mla-quality.jsonl).
+
 ## What this does not prove
 
 - One machine (base M1), one engine build. M2 and later chips have different kernels and limits.
 - Random weights in the speed runs. Validated against a real 1B model within 1%, but only for GQA.
 - The kernel timings are for one op, not end-to-end tokens/s.
+- Quality is one small model per test and one dataset. Perplexity is not task accuracy.
 - The GFLOP/s ceiling is computed from timings, not read from a GPU profiler.
 
 ## Raw data
 
-[`data/`](data/): every sweep as JSONL straight from `llama-bench`, the kernel summary, the KV perplexity check, and the raw `test-backend-ops` logs for the kernel comparison.
+[`data/`](data/): every sweep as JSONL straight from `llama-bench`, the kernel summary, the KV perplexity check, the 4B shape runs, the MLA quality eval, and the raw `test-backend-ops` logs for the kernel comparison.
