@@ -1,0 +1,35 @@
+{
+ "environment": {
+  "chip": "Apple M1",
+  "gpu_cores": 8,
+  "memory_gb": 16,
+  "macos": "26.7.3",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2",
+  "power": "AC",
+  "gpu_limit_gb": 12.7
+ },
+ "model": "mlx-community/MiniCPM3-4B-4bit",
+ "settings": {
+  "reps": 2,
+  "tokens": 8
+ },
+ "results": [
+  {
+   "variant": "mlx:f16",
+   "cache_bytes_per_token": 793600.0,
+   "kind": "decode",
+   "length": 8192,
+   "tok_s": [
+    1.2226401626493268,
+    3.149625881660364
+   ],
+   "swap_pages": [
+    474160,
+    547655
+   ],
+   "median": 2.1861330221548454,
+   "spread_pct": 88.14585843964932
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "environment": {
+  "chip": "Apple M1",
+  "gpu_cores": 8,
+  "memory_gb": 16,
+  "macos": "26.7.3",
+  "mlx": "0.32.4",
+  "mlx_lm": "0.32.2",
+  "power": "AC",
+  "gpu_limit_gb": 12.7
+ },
+ "model": "mlx-community/MiniCPM3-4B-4bit",
+ "settings": {
+  "reps": 5,
+  "tokens": 32
+ },
+ "results": [
+  {
+   "variant": "ours:f16",
+   "cache_bytes_per_token": 35712.0,
+   "kind": "decode",
+   "length": 8192,
+   "tok_s": [
+    12.808595208399172,
+    12.85999681227969,
+    12.88521421552601,
+    12.872532214016125,
+    12.898188101564797
+   ],
+   "swap_pages": [
+    0,
+    0
+   ],
+   "median": 12.872532214016125,
+   "spread_pct": 0.6960005356838213
+  },
+  {
+   "variant": "ours:f16",
+   "cache_bytes_per_token": 35712.0,
+   "kind": "decode",
+   "length": 16384,
+   "tok_s": [
+    10.61902470680343,
+    10.663156859998983,
+    10.651980393766925,
+    10.635325398494402,
+    10.635475917106664
+   ],
+   "swap_pages": [
+    0,
+    0
+   ],
+   "median": 10.635475917106664,
+   "spread_pct": 0.4149523118619348
+  },
+  {
+   "variant": "ours:f16",
+   "cache_bytes_per_token": 35712.0,
+   "kind": "decode",
+   "length": 32000,
+   "tok_s": [
+    8.25536075201904,
+    8.273132916556474,
+    8.260213327244525,
+    8.285222227882949,
+    8.266076923713399
+   ],
+   "swap_pages": [
+    4,
+    0
+   ],
+   "median": 8.266076923713399,
+   "spread_pct": 0.3612533023766474
+  },
+  {
+   "variant": "ours:f16",
+   "cache_bytes_per_token": 35712.0,
+   "kind": "prefill",
+   "length": 16384,
+   "tok_s": [
+    124.02065880943104
+   ],
+   "peak_gb": 3.554952124,
+   "swap_pages": [
+    1335,
+    0
+   ],
+   "median": 124.02065880943104,
+   "spread_pct": 0.0
+  }
+ ]
+}

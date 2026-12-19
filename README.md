@@ -7,6 +7,7 @@ Measured LLM inference on a base MacBook M1 (8-core GPU, 16 GB, about 68 GB/s). 
 | | Question | Headline |
 |---|---|---|
 | [**Ternary Bonsai vs Qwen3 1.7B**](bonsai-vs-qwen3/) | Is a ternary model a better deal than normal 4-bit? | **1.4x faster decode, file 2.3x smaller, but 7.6 points worse on GSM8K (p = 0.025)** |
+| [**MLA kernels for Apple Silicon**](mla-metal/) | Can better software make MLA fast on an M1? | **MiniCPM3 4B now runs at 32K context on 16 GB, where mlx-lm runs out of memory. Decode is 1.64x faster at 4K. Runs on any Apple Silicon Mac** |
 | [**Attention layouts on M1**](attention-on-m1/) | Does a smaller KV cache make decode faster? | **Only when the kernel is memory bound. MLA is slower than GQA at every context, and a q4_0 KV cache makes it 6x slower** |
 
 <p>

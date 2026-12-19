@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mla-metal"
+version = "0.1.0"
+description = "Metal kernels for multi-head latent attention (MLA) on Apple Silicon, through MLX"
+readme = "README.md"
+requires-python = ">=3.11"
+# Adapters replace mlx-lm's attention classes, so the mlx-lm version is pinned to the one they were tested with.
+dependencies = ["mlx>=0.32.4,<0.33", "mlx-lm==0.32.2"]
+
+[tool.setuptools]
+packages = ["mla_metal"]
